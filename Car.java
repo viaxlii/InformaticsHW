@@ -18,7 +18,6 @@ public class Car {
         this.regNumber = regNumber;
     }
 
-
     public int getId() {
         return id;
     }
