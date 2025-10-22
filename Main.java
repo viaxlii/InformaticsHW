@@ -20,6 +20,30 @@ public class Main {
     }
 
 
+    public static Car[] getCarByBrendAndYearOperational(Car[] cars, String brend, int years) {
+        int nowYear = 2025;
+        int count = 0;
+        for (int i = 0; i < cars.length; i++) {
+            int carAge = nowYear - cars[i].getYear();
+            if (cars[i].getBrand().equalsIgnoreCase(brend) && carAge > years) {
+                count++;
+            }
+        }
+
+        Car[] result = new Car[count];
+        int index = 0;
+        for (int i = 0; i < cars.length; i++) {
+            int carAge = nowYear - cars[i].getYear();
+            if (cars[i].getBrand().equalsIgnoreCase(brend) && carAge > years) {
+                result[index] = cars[i];
+                index++;
+            }
+        }
+        
+        return result;
+    }
+
+
 	public static void main(String[] args) {
 		Car[] cars = {
             new Car(1, "Toyota", "Camry", 2020, "Black", 25000.0, "ABC123"),
@@ -44,8 +68,18 @@ public class Main {
             new Car(20, "Kia", "Sorento", 2022, "Silver", 33000.0, "FGH890")
         };
 	
-		Car[] toyotas = getCarByBrend(cars, "Toyota");
-        	System.out.println("Toyota: " + toyotas.length);
+		Car[] result = getCarByBrend(cars, "Toyota");
+        	System.out.println("Toyota: " + result.length);
+        for (Car car : result) {
+            System.out.println(car.getId() + " " + car.getBrand() + " " + car.getModel() + " " + car.getYear());
+        }
 
+        System.out.println(" ");
+
+        Car[] result2 = getCarByBrendAndYearOperational(cars, "Toyota", 3);
+            System.out.println("Toyota older 3: " + result2.length);
+        for (Car car : result2) {
+            System.out.println(car.getId() + " " + car.getBrand() + " " + car.getModel() + " " + car.getYear());
+        }
 	}
 }
